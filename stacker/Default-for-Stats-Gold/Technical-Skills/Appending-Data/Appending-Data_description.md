@@ -1,0 +1,9 @@
+GOAL: The student appends two rainfall data sets that differ in units, column order and station labels, then reads answers from the combined data.
+DESCRIPTION: The text describes made-up rainfall data from two stations in Ghana (Elamat and Palstond) in two files: 1990-1999 with rainfall in mm, and 2000-2016 with rainfall in cm and an extra sunshine column. Two buttons download the files as CSV. The student answers three questions: the year with the least overall rainfall (dropdown of the years 1990 to 2016), which region had more rainfall over 1990-2016 (dropdown: Palstond, Elamat, Unknown), and the total rainfall across both stations in 2016 in mm to 2 decimal places (a number box).
+STRUCTURE: Three boxes marked together by one tree, `prt1`, whose feedback appears below the third question; every answer has to be right for any marks.
+RANDOMIZATION: None: the values are fixed.
+ANSWER TESTS: Full marks only when the year is 1992, the region is "Elamat" and the 2016 total is 1869.80, all three together.
+FEEDBACK: All right: praise for handling the units and the appending, and a link to a worked solution on an external course page. The tree recognises answer sets that match four mistakes, each scoring 0 with an explanation and, for most, a plot image: ignoring the cm/mm difference (2013, Palstond, 186.98); station labels lost so the 2000-2016 stations become "Unknown" (1992 with Palstond or Unknown, 1869.80); and two ways of appending without matching the column order. Any other combination gets 0 and a hint to look at overall rainfall per year using R-Instat's Append dialogue. Every message links to the worked solution.
+KEYWORDS: appending data sets, matching columns, unit conversion cm to mm, totals by group, append combine data sets rainfall units columns R-Instat Ghana
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

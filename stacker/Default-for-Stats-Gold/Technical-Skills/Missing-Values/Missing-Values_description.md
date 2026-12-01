@@ -1,0 +1,9 @@
+GOAL: The student decides what blank profit values mean (zero for a crop grown but not sold, missing for a crop never grown) and compares average profits by crop.
+DESCRIPTION: The text describes a survey of 100 farms asking, for maize, sorghum and millet, whether they grew the crop, whether it sold and what profit it made. A button downloads the data as CSV. The student chooses from dropdowns (Sorghum, Millet, Maize) the crop with the highest and the crop with the lowest average profit, then types the mean profit for one named crop.
+STRUCTURE: Two parts: the two dropdowns are marked together by `prt1`; the mean profit is marked by `prt3`.
+RANDOMIZATION: Only the crop in part 2 (`q2_crop`) is drawn: maize, sorghum or millet. The data are fixed.
+ANSWER TESTS: Part 1: most profitable Millet and least profitable Sorghum, both required. Part 2: the mean profit 78.17708 (maize), 66.15116 (sorghum) or 90.45833 (millet), accepted when equal to that value or to it rounded to 0, 1, 2, 3 or 4 decimal places.
+FEEDBACK: Part 1 recognises every other ordered pair: Sorghum then Millet is read as ignoring all missing values (or filling them with the mean); Maize then Millet as using sums instead of averages or filling every blank; the others as filling the blanks with the wrong value. All score 0. The right pair gets 1 and an explanation that grown-but-unsold crops should count as zero profit while never-grown crops stay missing. Part 2: the right value is praised for the same reasoning; any other value gets 0 and is told it has chosen the right blanks but the wrong replacement value. No general feedback.
+KEYWORDS: missing values, imputation, mean, group sizes, survey data, missing values profit crop average survey maize sorghum millet
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

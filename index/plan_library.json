@@ -1,0 +1,408 @@
+[
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Applied-Comprehension/Estimate-mean-median",
+  "title": "Estimate mean & median",
+  "kind": "open",
+  "topic": "Applied comprehension",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Estimate-mean-median.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Estimate-mean-median.xml (not stated)\nPARAMETER mean1 | integer 30..59\nPARAMETER sd1 | (rand(0.3)+0.5)*mean1\nPARAMETER ds1 | integer 50..99\nPARAMETER dunx | makelist(round(float(quantile_gamma(rand(1.0),aa,bb))),i,1,ds1)\nPART 1 BOX | algebraic\nPART 1 ANSWER | dispdp(m1,1)\nPART 1 ACCEPT | within 10% of the answer\nPART 2 BOX | algebraic\nPART 2 ANSWER | float(median(dorx1))\nPART 2 ACCEPT | within 10% of the answer\nPART 2 FOLLOWS | part 1\nPART 2 MISTAKE | ans1 > ans2 | 0",
+  "words": false,
+  "description": "The precipitation in {@ds1@} Eastern African cities in August was measured and the results were grou…",
+  "fingerprint": [
+   "mean",
+   "median",
+   "quantile_gamma",
+   "test:GT",
+   "test:NumRelative"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:GT",
+   "test:NumRelative",
+   "block:jsxgraph",
+   "rand:rand",
+   "boxes:2"
+  ],
+  "plan": "GOAL: The student estimates by eye the mean and the median of skewed grouped data shown as a dot plot, and is expected to place the mean above the median for a right-skewed set.\nDESCRIPTION: The student sees a stacked dot plot (crosses drawn with JSXGraph) of August rainfall in between 50 and 99 East African cities, grouped in 6 mm intervals and plotted at the interval midpoints. They type an estimate of the mean into one box and an estimate of the median into a second box; both boxes take a number (algebraic input). There are two parts, shown together.\nSTRUCTURE: Two parts on one screen, each with its own tree: `prt1` marks the mean in `ans1`, `prt2` marks the median in `ans2`. `prt2` also compares `ans1` with `ans2` in its last node, so the median tree reads the mean answer, but only when the median estimate is already far off.\nRANDOMIZATION: `mean1` is an integer from 30 to 59 and `sd1` is between 0.5 and 0.8 times `mean1`; the number of cities `ds1` is an integer from 50 to 99. Each of the `ds1` values is drawn from a gamma distribution with that mean and standard deviation (shape `aa`, scale `bb`), rounded, sorted, and replaced by the midpoint of its 6 mm interval (`6*floor(x/6)+3`). The data are therefore right-skewed; `m1` and `m2` are the mean and median of these grouped values. The axes are sized from the data.\nANSWER TESTS: Mean: the key is `m1` (shown as `dispdp(m1,1)`); a relative tolerance of 10% earns full marks, and within 20% earns 0.5. Median: the key is `m2`; within 10% earns full marks.\nFEEDBACK: Each answer within 10% is told it is close enough and shown the true value rounded to a whole mm. A mean within 10% to 20% gets 0.5 and a message that with practice it should be within 10%; a mean further off gets 0 and a \"more than 20% away\" message. A median within 10% to 20% gets the same \"almost close enough\" message but scores 0. A median further than 20% off scores 0 and is then checked for order: if the mean answer is not larger than the median answer, a message explains that skew pulls the mean towards the extreme values; the 0.5 deducted there comes off a score that is already 0. The general feedback is headed \"Worked Solutiuon\" but only links to an external resource titled \"Estimating Standard deviation\"; there is no worked solution.\nKEYWORDS: mean, median, grouped data, interval midpoints, skewness, dot plots, estimate mean median dot plot grouped data rainfall skew\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Applied-Comprehension/Estimate-mean-median",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Applied-Comprehension/Estimate-standard-deviation",
+  "title": "Estimate standard deviation",
+  "kind": "open",
+  "topic": "Applied comprehension",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Estimate-standard-deviation.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Estimate-standard-deviation.xml (not stated)\nPARAMETER mean1 | integer 100..200\nPARAMETER aa | one of -1, 0, 1\nPARAMETER sd1 | integer 5..9\nPARAMETER bb | one of 1/3, 1/2, 1, 2, 3\nPARAMETER ds1 | integer 60..100\nPARAMETER dun1 | makelist(round(float(float((mean1)+(sd1)*sqrt(-2*log(1-rand(1.0)))*cos(2*%pi*rand(1.0))))),i,1,ds1)\nPART 1 BOX | numerical\nPART 1 ANSWER | dispdp(m1,1)\nPART 1 ACCEPT | within 10% of the answer",
+  "words": false,
+  "description": "The following diagram shows the height in cm of {@ds1@} adults in a village. // Create empty list of…",
+  "fingerprint": [
+   "cos",
+   "log",
+   "mean",
+   "sqrt",
+   "std",
+   "test:NumRelative"
+  ],
+  "tags": [
+   "input:numerical",
+   "test:NumRelative",
+   "block:jsxgraph",
+   "rand:rand",
+   "boxes:1"
+  ],
+  "plan": "GOAL: The student estimates the standard deviation of roughly normal data by eye from a dot plot.\nDESCRIPTION: The student sees a stacked dot plot (crosses drawn with JSXGraph) of the heights in cm of 60 to 100 adults in a village, and types one number, the estimated standard deviation in cm, into a numerical box. One part.\nSTRUCTURE: A single part marked by `prt1`.\nRANDOMIZATION: `mean1` is an integer from 100 to 200, `sd1` an integer from 5 to 9, and the sample size `ds1` an integer from 60 to 100. The heights are drawn from a normal distribution with that mean and standard deviation (Box-Muller from `rand(1.0)`), rounded to whole cm and sorted. `aa` and `bb` are drawn but never used. The axes are sized from the data, with a minimum height of 15 crosses.\nANSWER TESTS: The key is `m1`, Maxima's `std` of the drawn heights (the population form, dividing by n), shown as `mr1` to 1 decimal place. A relative tolerance of 10% earns full marks; within 25% earns 0.5.\nFEEDBACK: Within 10%: \"Well done\". Within 10% to 25%: 0.5 and encouragement to try again for 10%. Further off: 0 and a \"not close enough\" message. The general feedback gives rules of thumb (mean ± s covers about two thirds of the crosses, mean ± 2s about 95%, the range is usually 5 to 6 s), states the actual mean and standard deviation of the data, and links to an external resource on estimating standard deviation.\nKEYWORDS: standard deviation, normal distribution, mean, spread, dot plots, estimate standard deviation spread dot plot heights normal\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Applied-Comprehension/Estimate-standard-deviation",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Applied-Comprehension/Model-Comparison",
+  "title": "Model Comparison",
+  "kind": "open",
+  "topic": "Applied comprehension",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Model-Comparison.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Model-Comparison.xml (not stated)\nPART 1 BOX | dropdown\nPART 1 ACCEPT | the right option\nPART 2 BOX | dropdown\nPART 2 ACCEPT | the right option\nPART 3 BOX | dropdown\nPART 3 ACCEPT | the right option",
+  "words": false,
+  "description": "This question is based on research by Dr. Francis Torgbor in his MPhil Thesis. The thesis looks to c…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:dropdown",
+   "test:AlgEquiv",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student reads an analysis of deviance table and AIC/BIC values for two rainfall models, with and without an interaction, and judges what each tells about which model is better.\nDESCRIPTION: The text introduces rainfall modelling in Ghana from an MPhil thesis, explains residual deviance, and shows analysis of deviance tables for Model A (no interaction, 7 df accounted for, residual deviance 13015) and Model B (Markov-by-season interaction, 19 df, residual deviance 12911). Three dropdown questions follow: 1. which is the correct model (A, B, Neither); 2. which model accounts for more variability (A, B, It depends); 3. after a table of parameters, AIC and BIC (A: 8, 13031, 13092; B: 20, 12951, 13106), which model performs better (A, B, It depends).\nSTRUCTURE: Three independent parts on one screen, each with its own tree (`prt1`, `prt2`, `prt3`) and its feedback shown under it.\nRANDOMIZATION: None: the values are fixed.\nANSWER TESTS: Part 1: \"Neither\". Part 2: \"B\", the model with the smaller residual deviance. Part 3: \"It depends\", since AIC favours B and BIC favours A. Each is a single dropdown choice compared exactly.\nFEEDBACK: Part 1 says, right or wrong, that no model is \"correct\" and the question is rephrased. Part 2: a right answer is told B's residual deviance is smaller; \"A\" is told we want the smallest residual deviance; \"It depends\" is told the residual deviance of B is smaller so B accounts for more. Part 3: the right answer gets a long explanation that AIC rewards fit and BIC penalises extra parameters more, that the choice depends on the research question, and that the thesis author favours BIC and so Model A; \"A\" and \"B\" both get 0 and the same explanation that the research objective is not stated. All wrong answers score 0.\nKEYWORDS: generalised linear models, analysis of deviance, residual deviance, AIC, BIC, model complexity, interactions, model comparison deviance AIC BIC GLM interaction rainfall Markov\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Applied-Comprehension/Model-Comparison",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Applied-Comprehension/Place-the-estimated-value-of-mean-and-median-in-stacked-dotplot",
+  "title": "Place the estimated value of mean and median in stacked dotplot",
+  "kind": "open",
+  "topic": "Applied comprehension",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Place-the-estimated-value-of-mean-and-median-in-stacked-dotplot.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Applied-Comprehension/Place-the-estimated-value-of-mean-and-median-in-stacked-dotplot.xml (not stated)\nPARAMETER mean1 | integer 30..59\nPARAMETER sd1 | (rand(0.3)+0.5)*mean1\nPARAMETER ds1 | integer 50..99\nPARAMETER dunx | makelist(round(float(quantile_gamma(rand(1.0),aa,bb))),i,1,ds1)\nPART 1 BOX ans1 | jsxgraph\nPART 1 ANSWER ans1 | [m1, 1]\nPART 1 ACCEPT ans1 | within 10% of the answer\nPART 1 BOX ans2 | jsxgraph\nPART 1 ANSWER ans2 | [m2, 1]\nPART 1 ACCEPT ans2 | within 10% of the answer\nPART 2 BOX | jsxgraph\nPART 2 ANSWER | [m1, 2]\nPART 3 BOX | jsxgraph\nPART 3 ANSWER | [m2, 2]",
+  "words": false,
+  "description": "The precipitation in {@ds1@} Eastern African cities in August was measured and the results were grou…",
+  "fingerprint": [
+   "mean",
+   "median",
+   "quantile_gamma",
+   "test:AlgEquiv",
+   "test:NumRelative"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "test:NumRelative",
+   "block:jsxgraph",
+   "rand:rand",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student estimates by eye the mean and the median of skewed grouped data and shows them by dragging two vertical lines onto a dot plot, placing them in the order the skew requires.\nDESCRIPTION: The student sees a stacked dot plot (crosses) of August rainfall in 50 to 99 East African cities, grouped in 6 mm intervals, with a green vertical line labelled \"mean\" and a purple one labelled \"median\". They drag each line to where they estimate the mean and the median lie. There are no visible boxes: the line positions are written into four hidden inputs.\nSTRUCTURE: One interactive graph feeding three trees: `prt1` marks the mean line's position (`ans1`), `prt2` the median line's (`ans2`), and `prt3` whether the two lines are in the right order. `ans3` and `ans4` record the top points of the lines and are not marked. All three feedbacks show together.\nRANDOMIZATION: As in the question \"Estimate mean & median\": `mean1` an integer from 30 to 59, `sd1` 0.5 to 0.8 times `mean1`, `ds1` an integer from 50 to 99 values drawn from a gamma distribution (right-skewed), rounded, sorted and replaced by the midpoints of 6 mm intervals. `m1` and `m2` are the mean and median of the grouped values. The axes are sized from the data; the mean line starts at x = 5 and the median line 20 units left of the right edge.\nANSWER TESTS: Mean: the x-coordinate of the mean line (`ans1[1]`) against `m1`, full marks within a relative 10%, 0.5 within 20%. Median: `ans2[1]` against `m2`, the same tolerances. Order: full marks when the mean line is to the right of the median line where `m1 > m2` (to the left otherwise).\nFEEDBACK: Each line within 10% is told it is close enough and shown the true value rounded to a whole mm; within 20% gets 0.5 and advice to aim for 10%; further off gets 0 and a \"more than 20% away\" message. The order tree praises correct positioning and otherwise explains that skew pulls the mean towards the extreme values while the median is unaffected. No general feedback or worked solution.\nKEYWORDS: mean, median, skewness, grouped data, dot plots, mean median dot plot skew estimate drag line rainfall\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Applied-Comprehension/Place-the-estimated-value-of-mean-and-median-in-stacked-dotplot",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Conceptual-Understanding/Edit-a-boxplot-to-match-a-histogram",
+  "title": "Edit a boxplot to match a histogram",
+  "kind": "open",
+  "topic": "Conceptual understanding",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Edit-a-boxplot-to-match-a-histogram.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Edit-a-boxplot-to-match-a-histogram.xml (not stated)\nPARAMETER dat_min | integer 100..200\nPARAMETER dat_max | dat_min+30+rand(21)\nPARAMETER n | integer 500..999\nPARAMETER type | one of 1, 2, 3\nPART 1 BOX | jsxgraph\nPART 1 ANSWER | quantile(dat,1/4)\nPART 1 ACCEPT | within opt_1 of the answer\nPART 1 MISTAKE | large_ans = 1, where large_ans: if ans1[1]>=lq then 1 else 0 | 0\nPART 2 BOX | jsxgraph\nPART 2 ANSWER | quantile(dat,1/4)\nPART 3 BOX | jsxgraph\nPART 3 ANSWER | median(dat)\nPART 3 ACCEPT | within opt_1 of the answer\nPART 3 MISTAKE | large_ans = 1, where large_ans: if ans3[1]>=med then 1 else 0 | 0\nPART 4 BOX | jsxgraph\nPART 4 ANSWER | median(dat)\nPART 5 BOX | jsxgraph\nPART 5 ANSWER | quantile(dat,3/4)\nPART 5 ACCEPT | within opt_1 of the answer\nPART 5 MISTAKE | large_ans = 1, where large_ans: if ans5[1]>=uq then 1 else 0 | 0\nPART 6 BOX | jsxgraph\nPART 6 ANSWER | quantile(dat,3/4)\nPART 7 BOX | jsxgraph\nPART 7 ANSWER | quantile(dat,1/4)\nPART 8 BOX | jsxgraph\nPART 8 ANSWER | quantile(dat,3/4)",
+  "words": false,
+  "description": "Move the qualrtiles and median lines in the box plot so that it is representative of the data displa…",
+  "fingerprint": [
+   "cos",
+   "lmax",
+   "lmin",
+   "log",
+   "median",
+   "quantile",
+   "quantile_gamma",
+   "sqrt",
+   "test:AlgEquiv",
+   "test:NumAbsolute"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "test:NumAbsolute",
+   "block:jsxgraph",
+   "rand:rand",
+   "boxes:8"
+  ],
+  "plan": "GOAL: The student reads the shape of a histogram and positions the lower quartile, median and upper quartile of a box plot to match it.\nDESCRIPTION: The student sees a histogram of 30 bars (drawn with JSXGraph, heights as frequency per unit width) of 500 to 999 values, and above it a box plot whose whisker ends are fixed at the data's minimum and maximum. The lower quartile, median and upper quartile lines start at one quarter, one half and three quarters of the range; the student drags each vertical line to where they judge the quartiles and median to be. There are no visible boxes: eight hidden inputs record the line positions.\nSTRUCTURE: One interactive graph feeding three trees, all shown together below it: `prt2` marks the lower quartile line (`ans1`), `prt1` the median line (`ans3`), `prt3` the upper quartile line (`ans5`). The other five inputs record the other ends of the lines and the whisker joins and are not marked.\nRANDOMIZATION: `dat_min` is an integer from 100 to 200 and `dat_max` is 30 to 50 above it; `n` is an integer from 500 to 999. `type` picks one of three shapes with equal chance: normal (Box-Muller), gamma with shape 2 and scale 20 (right-skewed), or that gamma reflected (left-skewed). The data are then rescaled to run exactly from `dat_min` to `dat_max`. `med`, `lq` and `uq` are Maxima's `median` and `quantile` of the data.\nANSWER TESTS: For each line, the x-coordinate is compared with the key (`lq`, `med` or `uq`) with an absolute tolerance of 5% of the range (`opt_1`) for full marks, and 10% of the range (`opt_2`) for 0.5.\nFEEDBACK: Within 5%: \"Well done, your estimate ... is close enough\". Within 10%: 0.5 and \"almost close enough, it's a bit too large\" (or \"small\"). Further off: 0, \"not close enough\", and a line saying whether the estimate is too large or too small. No general feedback or worked solution.\nKEYWORDS: quartiles, median, box plots, histograms, distribution shape, skewness, box plot histogram quartile median drag skew shape\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Conceptual-Understanding/Edit-a-boxplot-to-match-a-histogram",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-2-year-tomato-data",
+  "title": "Fill ANOVA table for 2-year tomato data",
+  "kind": "open",
+  "topic": "Conceptual understanding",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-2-year-tomato-data.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-2-year-tomato-data.xml (not stated)\nPARAMETER light_ss | dp(float((rand(10)/10)+(rand(6)+5)),1)\nPARAMETER heat_ss | dp(float((rand(10)/10)+(rand(10)+40)),1)\nPARAMETER variety_ss | dp(float((rand(10)/10)+(rand(6)+3)+light_ss),1)\nPARAMETER resid_ss | dp(float((rand(10)/10)+(rand(20)+95)),1)\nPART 1 BOX | numerical\nPART 1 ANSWER | variety_df\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | numerical\nPART 2 ANSWER | variety_f\nPART 2 ACCEPT | any equivalent form\nPART 3 BOX | numerical\nPART 3 ANSWER | resid_df\nPART 3 ACCEPT | any equivalent form\nPART 3 FOLLOWS | part 1\nPART 4 BOX | numerical\nPART 4 ANSWER | resid_ss\nPART 4 ACCEPT | any equivalent form\nPART 5 BOX | numerical\nPART 5 ANSWER | light_ms\nPART 5 ACCEPT | any equivalent form\nPART 6 BOX | numerical\nPART 6 ANSWER | heat_ms\nPART 6 ACCEPT | any equivalent form\nPART 7 BOX | numerical\nPART 7 ANSWER | variety_ms\nPART 7 ACCEPT | any equivalent form\nPART 7 FOLLOWS | part 1\nPART 8 BOX | numerical\nPART 8 ANSWER | resid_ms\nPART 8 ACCEPT | any equivalent form\nPART 8 FOLLOWS | part 4\nPART 9 BOX | numerical\nPART 9 ANSWER | light_f\nPART 9 ACCEPT | any equivalent form\nPART 9 FOLLOWS | part 8\nPART 10 BOX | numerical\nPART 10 ANSWER | heat_f\nPART 10 ACCEPT | any equivalent form\nPART 10 FOLLOWS | part 8\nPART 10 MISTAKE | heat_f | 0",
+  "words": false,
+  "description": "An experiment was conducted for two years to investigate the effect three factors of light, heat and…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:numerical",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:10"
+  ],
+  "plan": "GOAL: The student completes a three-factor ANOVA table, working out the missing degrees of freedom, residual sum of squares, mean squares and F values.\nDESCRIPTION: The text describes a two-year tomato experiment on light, heat and variety, each at two levels, and shows an ANOVA table with Df and Sum Sq given for light and heat, Sum Sq for variety, and the totals (23 Df and the total Sum Sq). The student fills ten numerical boxes inside the table, to 1 decimal place: variety Df, residual Df, residual Sum Sq, the four mean squares (light, heat, variety, residual) and the three F values.\nSTRUCTURE: Ten parts in one table, each with its own tree and feedback in its cell. Several later cells are marked from the student's own earlier entries: residual Df from their variety Df (`prt2`), variety mean square from their variety Df (`prt6`), residual mean square from their residual SS and Df (`prt7`), and each F value from their mean square and residual mean square (`prt8`, `prt9`, `prt10`).\nRANDOMIZATION: The degrees of freedom are fixed (1, 1, 1, residual 20, total 23). The sums of squares are drawn to 1 decimal place: light from 5.0 to 10.9, heat from 40.0 to 49.9, variety equal to light plus 3.0 to 8.9, residual from 95.0 to 114.9; the total is their sum. Mean squares and F values are rounded to 1 decimal place with `dp`, and each F is computed from the rounded mean squares.\nANSWER TESTS: Each box is compared for equality with its 1-decimal key (`ta1` to `ta10`); the inputs refuse more than one decimal place. Variety Df = 1, residual Df = 20, residual SS = total minus the three factor SS, mean square = SS / Df, F = mean square / residual mean square. Where follow-through applies, the value worked out from the student's own entries also counts as right.\nFEEDBACK: Follow-through answers are told they are correct \"based on your\" entries. An entry that matches the true value but not the student's own earlier entries gets a \"Hmm, how did this happen? ... Did you make a typing mistake?\" message and full marks, except the heat F value (`prt9`), which gets the same message but 0. Wrong answers get a one-line reminder (Df is levels minus 1, residual is what is left over, mean square is SS per Df, F is a ratio). The general feedback restates the rules and shows the completed table with the computed cells in blue.\nKEYWORDS: ANOVA table, degrees of freedom, sums of squares, residual, mean squares, F ratio, factorial experiment, ANOVA table degrees of freedom mean square F ratio residual tomato factorial\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-2-year-tomato-data",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-a-millet-experiment",
+  "title": "Fill ANOVA table for a millet experiment",
+  "kind": "open",
+  "topic": "Conceptual understanding",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-a-millet-experiment.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-a-millet-experiment.xml (not stated)\nPARAMETER plots | integer 30..39\nPARAMETER variety | integer 4..6\nPARAMETER weeding | integer 2..3\nPARAMETER fert | integer 3..4\nPARAMETER variety_ss | dp(float((rand(10)/10)+(rand(10)+20)),1)\nPARAMETER weeding_ss | dp(float((rand(10)/10)+(rand(10)+10)),1)\nPARAMETER fert_ss | dp(float((rand(10)/10)+rand(6)+40),1)\nPARAMETER resid_ss | dp(float((rand(10)/10)+(rand(20)+65)),1)\nPART 1 BOX | numerical\nPART 1 ANSWER | fert_df\nPART 1 ACCEPT | any equivalent form\nPART 2 BOX | numerical\nPART 2 ANSWER | fert_f\nPART 2 ACCEPT | within 0.1 of the answer\nPART 3 BOX | numerical\nPART 3 ANSWER | fert_ms\nPART 3 ACCEPT | any equivalent form\nPART 3 FOLLOWS | part 1\nPART 4 BOX | numerical\nPART 4 ANSWER | resid_df\nPART 4 ACCEPT | any equivalent form\nPART 4 FOLLOWS | part 1\nPART 5 BOX | numerical\nPART 5 ANSWER | resid_ms\nPART 5 ACCEPT | within 0.1 of the answer\nPART 5 FOLLOWS | part 4\nPART 6 BOX | numerical\nPART 6 ANSWER | resid_ss\nPART 6 ACCEPT | any equivalent form\nPART 7 BOX | numerical\nPART 7 ANSWER | total_df\nPART 7 ACCEPT | any equivalent form\nPART 8 BOX | numerical\nPART 8 ANSWER | variety_df\nPART 8 ACCEPT | any equivalent form\nPART 9 BOX | numerical\nPART 9 ANSWER | variety_f\nPART 9 ACCEPT | within 0.1 of the answer\nPART 9 FOLLOWS | part 5\nPART 10 BOX | numerical\nPART 10 ANSWER | variety_ms\nPART 10 ACCEPT | any equivalent form\nPART 10 FOLLOWS | part 8\nPART 11 BOX | numerical\nPART 11 ANSWER | weeding_df\nPART 11 ACCEPT | any equivalent form\nPART 12 BOX | numerical\nPART 12 ANSWER | weeding_f\nPART 12 ACCEPT | within 0.1 of the answer\nPART 12 FOLLOWS | part 5\nPART 13 BOX | numerical\nPART 13 ANSWER | weeding_ms\nPART 13 ACCEPT | any equivalent form\nPART 13 FOLLOWS | part 11",
+  "words": false,
+  "description": "An experiment is conducted on {@plots@} plots to understand the effect of several factors on the yie…",
+  "fingerprint": [
+   "test:AlgEquiv",
+   "test:NumAbsolute"
+  ],
+  "tags": [
+   "input:numerical",
+   "test:AlgEquiv",
+   "test:NumAbsolute",
+   "rand:rand",
+   "boxes:13"
+  ],
+  "plan": "GOAL: The student completes an ANOVA table for a three-factor millet trial: every degrees of freedom from the numbers of plots and levels, the residual sum of squares, the mean squares and the F values.\nDESCRIPTION: The text gives the number of plots and the numbers of varieties, weeding types and fertiliser levels, and shows an ANOVA table with only the sums of squares for the three factors and the total. The student fills thirteen numerical boxes in the table, to 1 decimal place: Df for variety, weeding, fertiliser, residual and total; the residual Sum Sq; the four mean squares; and the three F values.\nSTRUCTURE: Thirteen parts in one table, each with its own tree and feedback in its cell. Later cells are marked from the student's own entries: residual Df from their total and factor Df, each factor mean square from their Df, the residual mean square from their residual SS and Df, and each F value from their mean square and residual mean square.\nRANDOMIZATION: `plots` is an integer from 30 to 39, `variety` from 4 to 6, `weeding` 2 or 3, `fert` 3 or 4. Sums of squares to 1 decimal place: variety 20.0 to 29.9, weeding 10.0 to 19.9, fertiliser 40.0 to 45.9, residual 65.0 to 84.9; the total is their sum. Mean squares and F values are rounded to 1 decimal place with `dp`, each F from the rounded mean squares.\nANSWER TESTS: Df = levels minus 1, total Df = plots minus 1, residual Df = total minus the factor Df: compared for equality. Residual SS and the factor mean squares: equality with the 1-decimal key (or the follow-through value). Residual mean square and the three F values: within an absolute 0.1 of the key or the follow-through value (the weeding F's second check is exact). Most inputs refuse more than one decimal place.\nFEEDBACK: Follow-through answers are told they are correct \"based on your\" entries. A value that matches the true answer but not the student's own earlier entries gets a \"Hmm, how did this happen? ... Did you make a typing mistake?\" message and full marks. Wrong Df answers are told the number of levels and that the Df is n - 1 (or that total Df is observations minus 1); other wrong answers get a one-line reminder. The general feedback restates the rules and shows the completed table in blue.\nKEYWORDS: ANOVA table, degrees of freedom, sums of squares, residual, mean squares, F ratio, factor levels, ANOVA table degrees of freedom mean square F ratio residual millet fertiliser weeding variety\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Conceptual-Understanding/Fill-ANOVA-table-for-a-millet-experiment",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Conceptual-Understanding/Interpret-and-match-dotplots-to-respective-boxplots",
+  "title": "Interpret and match dotplots to respective boxplots",
+  "kind": "open",
+  "topic": "Conceptual understanding",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Interpret-and-match-dotplots-to-respective-boxplots.xml",
+  "rows": "MARKING | penalty 0.1\nSOLUTION | worked solution shown after the attempt\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Conceptual-Understanding/Interpret-and-match-dotplots-to-respective-boxplots.xml (not stated)\nPARAMETER dat_min | integer 100..200\nPARAMETER dat_max | dat_min+30+rand(21)\nPARAMETER n | integer 60..100\nPARAMETER dat21 | makelist(float(float((0)+(1)*sqrt(-2*log(1-rand(1.0)))*cos(2*%pi*rand(1.0)))),i,1,floor(n/2))\nPARAMETER dat22 | makelist(float(float((4)+(1)*sqrt(-2*log(1-rand(1.0)))*cos(2*%pi*rand(1.0)))),i,1,ceiling(n/2))\nPARAMETER randdumlist1 | random_permutation(dumlist1)\nPARAMETER randdumlist2 | random_permutation(dumlist2)\nPART 1 BOX | dropdown\nPART 1 ACCEPT | the right option\nPART 2 BOX | dropdown\nPART 2 ACCEPT | the right option\nPART 3 BOX | dropdown\nPART 3 ACCEPT | the right option\nPART 4 BOX | dropdown\nPART 4 ACCEPT | the right option",
+  "words": false,
+  "description": "Below are stacked Dot Plots and Box Plots for four different sets of data. Which box plot matches wi…",
+  "fingerprint": [
+   "cos",
+   "lmax",
+   "lmin",
+   "log",
+   "median",
+   "quantile",
+   "quantile_gamma",
+   "sqrt",
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:dropdown",
+   "test:AlgEquiv",
+   "block:jsxgraph",
+   "rand:rand",
+   "rand:random_permutation",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student matches four stacked dot plots to their box plots by reading each one's shape: symmetric, bimodal, right-skewed or left-skewed.\nDESCRIPTION: The student sees four stacked dot plots labelled D1 to D4 in one graph and four box plots labelled A to D in another (both JSXGraph). For each dot plot they choose the matching box plot letter from a dropdown. Four parts.\nSTRUCTURE: Four independent dropdowns on one screen, each with its own tree (`prt1` to `prt4`).\nRANDOMIZATION: `dat_min` is an integer from 100 to 200 and `dat_max` 30 to 50 above it; each set has `n` values, an integer from 60 to 100. The four sets are a normal sample, a bimodal sample (two normals four standard deviations apart), a gamma sample with shape 2 and scale 20 (right-skewed) and a reflected gamma (left-skewed). All are rescaled to run from `dat_min` to `dat_max`, rounded and placed in bins of width 1. The order of the dot plots and the order of the box plots are shuffled independently (`randdumlist1`, `randdumlist2`), and the right letter for each dot plot (`ta1_c` to `ta4_c`) is worked out from the two shuffles.\nANSWER TESTS: Each dropdown must be the letter of the box plot built from the same data set, an exact match.\nFEEDBACK: Each part only scores 1 or 0, with no specific message. The general feedback gives hints rather than the answers: the median splits the data in half, skewed sets have the median far to one side, find the quartiles, and think about how a bimodal box plot differs from a normal one.\nKEYWORDS: dot plots, box plots, median, quartiles, skewness, bimodal distributions, match dot plot box plot skew bimodal quartiles shape\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Conceptual-Understanding/Interpret-and-match-dotplots-to-respective-boxplots",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Technical-Skills/Appending-Data",
+  "title": "Appending Data",
+  "kind": "open",
+  "topic": "Technical skills",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Appending-Data.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Appending-Data.xml (not stated)\nPART 1 BOX ans1 | dropdown\nPART 1 ACCEPT ans1 | the right option\nPART 1 BOX ans2 | dropdown\nPART 1 ACCEPT ans2 | the right option\nPART 1 BOX ans3 | algebraic\nPART 1 ANSWER ans3 | 1869.80\nPART 1 ACCEPT ans3 | any equivalent form",
+  "words": false,
+  "description": "Rainfall data were taken in two regions in Ghana: Elamat and Palstond. However, the data has been co…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student appends two rainfall data sets that differ in units, column order and station labels, then reads answers from the combined data.\nDESCRIPTION: The text describes made-up rainfall data from two stations in Ghana (Elamat and Palstond) in two files: 1990-1999 with rainfall in mm, and 2000-2016 with rainfall in cm and an extra sunshine column. Two buttons download the files as CSV. The student answers three questions: the year with the least overall rainfall (dropdown of the years 1990 to 2016), which region had more rainfall over 1990-2016 (dropdown: Palstond, Elamat, Unknown), and the total rainfall across both stations in 2016 in mm to 2 decimal places (a number box).\nSTRUCTURE: Three boxes marked together by one tree, `prt1`, whose feedback appears below the third question; every answer has to be right for any marks.\nRANDOMIZATION: None: the values are fixed.\nANSWER TESTS: Full marks only when the year is 1992, the region is \"Elamat\" and the 2016 total is 1869.80, all three together.\nFEEDBACK: All right: praise for handling the units and the appending, and a link to a worked solution on an external course page. The tree recognises answer sets that match four mistakes, each scoring 0 with an explanation and, for most, a plot image: ignoring the cm/mm difference (2013, Palstond, 186.98); station labels lost so the 2000-2016 stations become \"Unknown\" (1992 with Palstond or Unknown, 1869.80); and two ways of appending without matching the column order. Any other combination gets 0 and a hint to look at overall rainfall per year using R-Instat's Append dialogue. Every message links to the worked solution.\nKEYWORDS: appending data sets, matching columns, unit conversion cm to mm, totals by group, append combine data sets rainfall units columns R-Instat Ghana\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Technical-Skills/Appending-Data",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Technical-Skills/Filtering-to-Clean",
+  "title": "Filtering to Clean",
+  "kind": "open",
+  "topic": "Technical skills",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Filtering-to-Clean.xml",
+  "rows": "MARKING | penalty 0.1; partial credit for named mistakes\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Filtering-to-Clean.xml (not stated)\nPARAMETER factor_info | [ [\"ID\", \"Sequential index\", [1, [], 0] ], [\"Sex\", \"Option from list\", [ [\"Male\", 0.5, [\"M\", \"m\", \"male\", \"man\"]], [\"Female\", 0.5, [\"F\", \"f\", \"female\", \"woman\", \"fem\", \"femelle\"]], rand_with_step(20,40,1) ]], [\"Age\", \"Integer in range\", [18, 65, 30, [2023-x], 1] ], [\"Variety\", \"Option from list\", [ [\"New\", 0.5, [\"N\", \"n\", \"new\", \"Nouveau\", \"nouveau\", \"nouv.\"]], [\"Traditional\", 0.5, [\"T\", \"t\", \"traditional\", \"Traditionnelle\", \"traditionnelle\", \"trad.\"]], rand_with_step(20,40,1) ]], [\"Yield\", \"Normal distribution\", [40000, 10000, [-x], 1] ] ]\nPARAMETER quest3_option | rand({\"new\", \"traditional\"})\nPART 1 BOX | algebraic\nPART 1 ANSWER | decimalplaces(mean_yield_correcting_errors,0)\nPART 1 ACCEPT | within 1 of the answer\nPART 1 MISTAKE | mean(yield_list) | 0\nPART 2 BOX | algebraic\nPART 2 ANSWER | decimalplaces(mean_age_correcting_errors,2)\nPART 2 ACCEPT | within 0.01 of the answer\nPART 2 MISTAKE | mean(age_list) | 0\nPART 3 BOX | algebraic\nPART 3 ANSWER | tot_corr_names_count + alt_names_count[1] + alt_names_count[2] + alt_names_count[3] + alt_names_count[4] + alt_names_count[5]\nPART 3 ACCEPT | any equivalent form\nPART 3 MISTAKE | node1_test = 1, where node1_test: if member(ans3, number_corr_names) then 1 else 0 | 0\nPART 3 MISTAKE | node2_test = 1, where node2_test: if member(ans3, number_some_alt_names) then 1 else 0 | 0.5\nPART 4 BOX | dropdown\nPART 4 ACCEPT | the right option",
+  "words": false,
+  "description": "A survey was conducted, involving 100 farmers, wherein they were provided with a questionnaire. The…",
+  "fingerprint": [
+   "mean",
+   "sum",
+   "test:AlgEquiv",
+   "test:NumAbsolute"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "test:NumAbsolute",
+   "block:textdownload",
+   "rand:rand",
+   "rand:rand_selection",
+   "rand:rand_with_step",
+   "plot",
+   "boxes:4"
+  ],
+  "plan": "GOAL: The student finds and handles faulty entries in a simulated survey by filtering, then reports cleaned means, a cleaned count and whether age affects yield.\nDESCRIPTION: The student downloads a CSV of 100 simulated farmers with ID, Sex, Age, Variety and Yield. They answer four questions: 1. the mean yield, to the nearest whole number; 2. the mean age, to 2 decimal places; 3. how many farmers plant the \"new\" (or \"traditional\") variety, a whole number; 4. whether age affects yield (dropdown: Yes, No).\nSTRUCTURE: Four independent parts on one screen, each with its own tree and feedback (`prt1` to `prt4`).\nRANDOMIZATION: Ages are integers from 18 to 65, with one age replaced by a birth year (2023 minus the age). Yields are drawn from a normal distribution with mean 40000 and standard deviation 10000, rounded up, with one yield made negative. Sex and Variety are each 50/50, and 20 to 40 entries of each are relabelled with a variant spelling (for Variety: \"N\", \"n\", \"new\", \"Nouveau\", \"nouveau\", \"nouv.\" and the like for \"Traditional\"). Part 3 asks about \"new\" or \"traditional\" at random.\nANSWER TESTS: Mean yield: within 1 of the mean after either dropping the negative entry or making it positive; both get full marks. Mean age: within 0.01 of the mean after either dropping the birth year or converting it to an age; both full marks. Count: the number of rows with any spelling of the variety (`number_all_alt_names`). Part 4: \"No\".\nFEEDBACK: Part 1 and part 2: a cleaned answer gets full marks with advice to check suspect values with the surveyors before changing them; the mean of the raw data gets 0 and a hint to filter for faulty values. Part 3: counting only \"New\" (or only \"New\" and \"new\") gets 0; counting some but not all of the variant spellings gets 0.5; both get a hint to clean further. Part 4: right or wrong, the student is told there is no effect in this simulated data and shown a scatter plot of yield against cleaned age. No general feedback.\nKEYWORDS: data cleaning, filtering, mean, counting categories, inconsistent labels, outliers, scatter plots, data cleaning filtering survey errors mean age yield variety spelling\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Technical-Skills/Filtering-to-Clean",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Technical-Skills/Missing-Values",
+  "title": "Missing Values",
+  "kind": "open",
+  "topic": "Technical skills",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Missing-Values.xml",
+  "rows": "MARKING | penalty 0.1\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Missing-Values.xml (not stated)\nPARAMETER q2_crop | one of \"Maize\", \"Sorghum\", \"Millet\"\nPART 1 BOX ans1 | dropdown\nPART 1 ACCEPT ans1 | the right option\nPART 1 BOX ans2 | dropdown\nPART 1 ACCEPT ans2 | the right option\nPART 2 BOX | algebraic\nPART 2 ANSWER | if q2_crop=\"Maize\" then 78.17708 elseif q2_crop=\"Sorghum\" then 66.15116 elseif q2_crop=\"Millet\" then 90.45833\nPART 2 ACCEPT | any equivalent form",
+  "words": false,
+  "description": "Let's consider a survey conducted with 100 farms to gather information about their crop habits. Each…",
+  "fingerprint": [
+   "test:AlgEquiv"
+  ],
+  "tags": [
+   "input:algebraic",
+   "input:dropdown",
+   "test:AlgEquiv",
+   "rand:rand",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student decides what blank profit values mean (zero for a crop grown but not sold, missing for a crop never grown) and compares average profits by crop.\nDESCRIPTION: The text describes a survey of 100 farms asking, for maize, sorghum and millet, whether they grew the crop, whether it sold and what profit it made. A button downloads the data as CSV. The student chooses from dropdowns (Sorghum, Millet, Maize) the crop with the highest and the crop with the lowest average profit, then types the mean profit for one named crop.\nSTRUCTURE: Two parts: the two dropdowns are marked together by `prt1`; the mean profit is marked by `prt3`.\nRANDOMIZATION: Only the crop in part 2 (`q2_crop`) is drawn: maize, sorghum or millet. The data are fixed.\nANSWER TESTS: Part 1: most profitable Millet and least profitable Sorghum, both required. Part 2: the mean profit 78.17708 (maize), 66.15116 (sorghum) or 90.45833 (millet), accepted when equal to that value or to it rounded to 0, 1, 2, 3 or 4 decimal places.\nFEEDBACK: Part 1 recognises every other ordered pair: Sorghum then Millet is read as ignoring all missing values (or filling them with the mean); Maize then Millet as using sums instead of averages or filling every blank; the others as filling the blanks with the wrong value. All score 0. The right pair gets 1 and an explanation that grown-but-unsold crops should count as zero profit while never-grown crops stay missing. Part 2: the right value is praised for the same reasoning; any other value gets 0 and is told it has chosen the right blanks but the wrong replacement value. No general feedback.\nKEYWORDS: missing values, imputation, mean, group sizes, survey data, missing values profit crop average survey maize sorghum millet\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Technical-Skills/Missing-Values",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Technical-Skills/Pivot-Table-Proportion",
+  "title": "Pivot Table (Proportion)",
+  "kind": "open",
+  "topic": "Technical skills",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Pivot-Table-Proportion.xml",
+  "rows": "MARKING | penalty 0.1; partial credit for named mistakes; follow-through\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Pivot-Table-Proportion.xml (not stated)\nPARAMETER varietyA_prob | (rand(7)+2)/10\nPARAMETER number_rows | integer 91..99 step 1\nPARAMETER quest_form | one of \"sex\", \"village\"\nPARAMETER quest_exp | if quest_form=\"sex\" then rand([\"Male\", \"Female\"])\nPARAMETER quest_var | one of \"A\", \"B\"\nPART 1 BOX | algebraic\nPART 1 ANSWER | no_quest_exp_and_var/no_quest_exp_only\nPART 1 ACCEPT | any equivalent form\nPART 1 MISTAKE | no_quest_exp_and_var/number_rows | 0\nPART 1 MISTAKE | no_quest_exp_and_var/no_quest_var_only | 0\nPART 1 MISTAKE | no_quest_var_only/number_rows | 0\nPART 1 MISTAKE | no_quest_exp_only/number_rows | 0\nPART 1 MISTAKE | no_quest_exp_only/no_quest_var_only | 0\nPART 1 MISTAKE | rounded_percentage_check = 1, where rounded_percentage_check: if denom(ans1)=100 then 1 else 0 | 0\nPART 1 MISTAKE | decimalplaces(float(ta_1)*100,0) | 0.9\nPART 1 MISTAKE | decimalplaces(float(ta_1)*100,0) | 0.5\nPART 1 MISTAKE | float(ta_1) | 0.25\nPART 2 BOX | algebraic\nPART 2 ANSWER | no_quest_exp_and_var/no_quest_var_only\nPART 2 ACCEPT | any equivalent form\nPART 2 MISTAKE | no_quest_exp_and_var/number_rows | 0\nPART 2 MISTAKE | no_quest_exp_and_var/no_quest_exp_only | 0\nPART 2 MISTAKE | no_quest_var_only/number_rows | 0\nPART 2 MISTAKE | no_quest_exp_only/number_rows | 0\nPART 2 MISTAKE | no_quest_var_only/no_quest_exp_only | 0\nPART 2 MISTAKE | rounded_percentage_check = 1, where rounded_percentage_check: if denom(ans2)=100 then 1 else 0 | 0\nPART 2 MISTAKE | decimalplaces(float(ta_2)*100,0) | 0.9\nPART 2 MISTAKE | decimalplaces(float(ta_2)*100,0) | 0.5\nPART 3 BOX | algebraic\nPART 3 ANSWER | no_quest_exp_and_var/number_rows\nPART 3 ACCEPT | any equivalent form\nPART 3 FOLLOWS | part 1\nPART 3 MISTAKE | no_quest_exp_and_var/no_quest_var_only | 0\nPART 3 MISTAKE | no_quest_exp_and_var/no_quest_exp_only | 0\nPART 3 MISTAKE | no_quest_var_only/number_rows | 0\nPART 3 MISTAKE | no_quest_exp_only/number_rows | 0\nPART 3 MISTAKE | no_quest_exp_only/no_quest_var_only | 0\nPART 3 MISTAKE | no_quest_var_only/no_quest_exp_only | 0\nPART 3 MISTAKE | rounded_percentage_check = 1, where rounded_percentage_check: if denom(ans1)=100 then 1 else 0 | 0\nPART 3 MISTAKE | decimalplaces(float(ta_3)*100,0) | 0.9\nPART 3 MISTAKE | decimalplaces(float(ta_3)*100,0) | 0.5",
+  "words": false,
+  "description": "A survey was performed between farms to determine their planting preferences. Three variables are gi…",
+  "fingerprint": [
+   "denom",
+   "sum",
+   "test:AlgEquiv",
+   "test:NumAbsolute"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "test:NumAbsolute",
+   "block:textdownload",
+   "rand:rand",
+   "rand:rand_with_step",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student uses a two-way pivot table of survey data to find a conditional proportion in each direction and a joint proportion, choosing the right denominator each time.\nDESCRIPTION: The student downloads a CSV of 91 to 99 farmers with Sex (Male/Female), Village (North/South) and Variety (A/B), and is asked to leave answers as fractions. 1. the proportion of a named group (for example male farmers, or farmers from the north village) who plant Variety A (or B); 2. of those planting that variety, the proportion in the named group; 3. the proportion of all individuals who are in the group and plant that variety. Three algebraic boxes.\nSTRUCTURE: Three parts on one screen, each with its own tree (`prt1` to `prt3`); the part 3 tree also reads `ans1`, the answer to part 1.\nRANDOMIZATION: `number_rows` is an integer from 91 to 99. Each farmer is male with probability 0.4, from the north with probability 0.2, and plants Variety A with probability `varietyA_prob`, drawn from 0.2 to 0.8; the three are drawn independently. The question picks sex or village (`quest_form`), one of its two values (`quest_exp`) and Variety A or B (`quest_var`).\nANSWER TESTS: Part 1: (number in group and variety) / (number in group). Part 2: (number in group and variety) / (number planting the variety). Part 3: (number in group and variety) / (all rows). Each accepts any equivalent form; parts 2 and 3 refuse decimals, part 1 accepts a decimal only when it equals the fraction exactly.\nFEEDBACK: Each tree recognises the wrong denominators and wrong numerators among the counts (the other conditional, the joint share, the group or variety share of all farmers, group over variety), all scoring 0 with a message on which count to divide by. An answer written over 100 is treated as a rounded percentage: 0.9 if it is the correct percentage rounded, 0.5 if within one point. In part 1 a correct answer also gets an explanation with the two counts.\nKEYWORDS: proportions, conditional proportions, joint proportions, two-way tables, pivot tables, pivot table proportion conditional joint two-way table survey variety\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Technical-Skills/Pivot-Table-Proportion",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ },
+ {
+  "id": "open:stats-gold/Default-for-Stats-Gold/Technical-Skills/Pivot-Tables-1",
+  "title": "Pivot Tables 1",
+  "kind": "open",
+  "topic": "Technical skills",
+  "licence": "not stated",
+  "source": "stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Pivot-Tables-1.xml",
+  "rows": "MARKING | penalty 0.1; follow-through\nSOLUTION | worked solution shown after the attempt\nSOURCE | stats-gold/top/Default-for-Stats-Gold/Technical-Skills/Pivot-Tables-1.xml (not stated)\nPARAMETER quest_expr1 | one of \"mean\", \"minimum\", \"maximum\"\nPARAMETER quest_expr2 | one of \"mean\", \"minimum\", \"maximum\"\nPARAMETER quest_expr3 | one of \"mean\", \"minimum\", \"maximum\"\nPART 1 BOX | algebraic\nPART 1 ANSWER | dispdp(ta_1, 2)\nPART 1 ACCEPT | any equivalent form\nPART 1 MISTAKE | node3_test = 1, where node3_test: if member(ans1, all_summaries) then 1 else 0 | 0\nPART 2 BOX | algebraic\nPART 2 ANSWER | dispdp(ta_2, 2)\nPART 2 ACCEPT | any equivalent form\nPART 2 FOLLOWS | part 1\nPART 2 MISTAKE | node3_test = 1, where node3_test: if member(ans1, all_var1_summaries) then 1 else 0 | 0\nPART 2 MISTAKE | decimalplaces(if quest_expr2=\"mean\" then mean(all_yields) else if quest_expr2=\"minimum\" then first(sort(all_yields)) else if quest_expr2=\"maximum\" then last(sort(all_yields)) else if quest_expr2=\"median\" then median(all_yields), 2) | 0\nPART 3 BOX | algebraic\nPART 3 ANSWER | dispdp(ta_3, 2)\nPART 3 ACCEPT | rounded to 2 decimal places\nPART 3 FOLLOWS | part 1\nPART 3 MISTAKE | decimalplaces(if quest_expr3=\"mean\" then mean(all_yields) else if quest_expr3=\"minimum\" then first(sort(all_yields)) else if quest_expr3=\"maximum\" then last(sort(all_yields)) else if quest_expr3=\"median\" then median(all_yields), 2) | 0\nPART 3 MISTAKE | decimalplaces(if quest_expr3=\"mean\" then mean(fert2_var1_yields) else if quest_expr3=\"minimum\" then first(sort(fert2_var1_yields)) else if quest_expr3=\"maximum\" then last(sort(fert2_var1_yields)) else if quest_expr3=\"median\" then median(fert2_var1_yields), 2) | 0",
+  "words": false,
+  "description": "An experiment was performed to test the effect of two treatments on the yield. The two treatments ar…",
+  "fingerprint": [
+   "cos",
+   "log",
+   "mean",
+   "median",
+   "product",
+   "sqrt",
+   "sum",
+   "test:AlgEquiv",
+   "test:NumAbsolute",
+   "test:NumDecPlaces"
+  ],
+  "tags": [
+   "input:algebraic",
+   "test:AlgEquiv",
+   "test:NumAbsolute",
+   "test:NumDecPlaces",
+   "block:textdownload",
+   "rand:rand",
+   "boxes:3"
+  ],
+  "plan": "GOAL: The student builds pivot tables from a simulated two-treatment yield trial to read a summary statistic overall, for one variety, and for one variety with one fertiliser.\nDESCRIPTION: The text describes an experiment with three levels of fertiliser and two varieties, and offers a CSV of 60 rows (Fertiliser, Variety, Replication, Yield). The student answers three questions, each to 2 decimal places in a number box: the mean, minimum or maximum yield overall; the mean, minimum or maximum yield for Variety 1; and the mean, minimum or maximum yield for Variety 1 with Fertiliser 1.\nSTRUCTURE: Three parts on one screen, each with its own tree (`prt1` to `prt3`); the trees for parts 2 and 3 also read `ans1`, the answer to part 1, in some nodes.\nRANDOMIZATION: The yields are 50 plus a fertiliser effect (0, 5 or 7.5) plus a variety effect (0 or 10) plus normal noise with standard deviation 5, for 10 replications of each of the six combinations. Each part asks for the mean, the minimum or the maximum at random (`quest_expr1` to `quest_expr3`).\nANSWER TESTS: Each part's key is the statistic rounded to 2 decimal places (`ta_1` to `ta_3`). Parts 1 and 2: equal to it in value. Part 3: the right value with exactly 2 decimal places. In each part, a value within 0.01 of the key earns 0.5 as \"correct but not to 2 dp\".\nFEEDBACK: Right answers are confirmed. Recognised mistakes score 0 with pivot-table advice and a link to an Excel example: another summary statistic than the one asked for; the overall statistic instead of Variety 1's (parts 2 and 3); Fertiliser 2 instead of Fertiliser 1 (part 3). Other wrong answers get general instructions for setting up the pivot table. The general feedback links to a guide on pivot tables.\nKEYWORDS: pivot tables, mean, minimum, maximum, filtering by factor level, rounding to 2 decimal places, pivot table summary statistic mean minimum maximum filter yield fertiliser variety\n\n<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->",
+  "question": "",
+  "path": "Default-for-Stats-Gold/Technical-Skills/Pivot-Tables-1",
+  "golden": false,
+  "golden_why": "",
+  "community": ""
+ }
+]
